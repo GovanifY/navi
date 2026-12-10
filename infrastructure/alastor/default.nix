@@ -14,6 +14,8 @@ with lib;
 
     time.timeZone = "Europe/Paris";
 
+    services.postgresql.package = pkgs.postgresql_17;
+
     services.fail2ban = {
       enable = true;
       ignoreIP = [ "192.168.1.0/24" "2a01:e0a:ee2:77c0::/64" ];

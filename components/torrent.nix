@@ -31,9 +31,8 @@ in
 
         execute.throw = sh, -c, (cat, "mkdir -p ", (cfg.basedir), "/session ", (cfg.watch), " ", (cfg.logs))
 
-        # Old rTorrent syntax
-        network.port_range.set = ${toString config.services.rtorrent.port}-${toString config.services.rtorrent.port}
-        network.port_random.set = no
+        network.listen.port.range.set = ${toString config.services.rtorrent.port}-${toString config.services.rtorrent.port}
+        network.listen.port.random.set = no
 
         dht.mode.set = disable
         protocol.pex.set = no
@@ -63,7 +62,8 @@ in
 
         print = (cat, "Logging to ", (cfg.logfile))
         log.open_file = "log", (cfg.logfile)
-        log.add_output = "info", "log"
+        log.add_output = "errors", "log"
+        log.add_output = "events", "log"
 
         scgi_local = (cfg.rpcsock)
         schedule = scgi_group,0,0,"execute.nothrow=chown,\":${config.services.rtorrent.group}\",(cfg.rpcsock)"
@@ -87,27 +87,26 @@ in
       RestartSec = "10s";
     };
 
-    # memory leak in new releases...
     nixpkgs.overlays = [
       (
         self: super: {
           libtorrent-rakshasa = super.libtorrent-rakshasa.overrideAttrs {
-            version = "0.16.4";
+            version = "0.16.28";
             src = self.fetchFromGitHub {
               owner = "rakshasa";
               repo = "libtorrent";
-              tag = "v0.16.4";
-              hash = "sha256-r+5rNaBXhHbDWFXbgEPriEmjWEjTyu2I5H7rl3PoF38=";
+              tag = "v0.16.28";
+              hash = "sha256-nRoo5yZQAE4zW7D7DMCg783bVYUGP31uW+GXvbpaiFw=";
             };
           };
 
           rtorrent = super.rtorrent.overrideAttrs {
-            version = "0.16.4";
+            version = "0.16.28";
             src = self.fetchFromGitHub {
               owner = "rakshasa";
               repo = "rtorrent";
-              tag = "v0.16.4";
-              hash = "sha256-ut1R73UfkpDk/Y5Fq8kSavxIB3Y2jbYEQ8J/559Ech0=";
+              tag = "v0.16.28";
+              hash = "sha256-ONe7fuBVY39Zcbof45VEzqje5AMpLmdpbmhol0NEv84=";
             };
           };
         }
